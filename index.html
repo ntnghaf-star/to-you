@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Cody! 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #fbf7ee 0%, #ecd8bf 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      font-family: 'Nunito', sans-serif;
+      perspective: 2200px;
+      padding: 20px 10px;
+      user-select: none;
+    }
+
+    /* Hiệu ứng pháo hoa / confetti nền */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      animation: floatUp 3s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(0.3) rotate(360deg);
+      }
+    }
+
+    .instructions {
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #933833;
+      text-align: center;
+      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 8px 22px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .instructions:hover {
+      transform: scale(1.03);
+      background: #fff;
+    }
+
+    /* Khung thiệp */
+    .card-container {
+      position: relative;
+      /* Tỷ lệ thiệp: bề rộng mở ra gồm 2 trang, mỗi trang khoảng tỷ lệ 9:16 */
+      width: min(92vw, 420px);
+      aspect-ratio: 9 / 16;
+      transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* Khi mở thiệp ra: container mở rộng gấp đôi bề ngang để chứa 2 ảnh liền nhau */
+    .card-container.open {
+      width: min(95vw, 840px);
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(70, 30, 20, 0.25), 0 5px 15px rgba(0,0,0,0.1);
+      background: transparent;
+    }
+
+    /* Phần ruột thiệp (2 ảnh 6.png và 7.jpg ghép liền kề nhau) */
+    .card-inside {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.08);
+      z-index: 1;
+    }
+
+    .inside-page {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inside-page img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+    }
+
+    /* Đường rãnh giữa 2 trang ruột tạo cảm giác gập sách chân thực */
+    .inside-crease {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 20px;
+      transform: translateX(-50%);
+      background: linear-gradient(to right, 
+        rgba(0,0,0,0.12) 0%, 
+        rgba(0,0,0,0.03) 35%, 
+        rgba(255,255,255,0.2) 50%, 
+        rgba(0,0,0,0.03) 65%, 
+        rgba(0,0,0,0.12) 100%);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Bìa ngoài (Ảnh 5.jpg) - Lật cánh mở sang bên trái */
+    .card-cover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      z-index: 10;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .card-container.open .card-cover {
+      width: 50%;
+      transform: rotateY(-180deg);
+      pointer-events: none;
+    }
+
+    /* Mặt trước của bìa (Ảnh 5.jpg) */
+    .cover-front, .cover-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .cover-front {
+      background: #fdfaf3;
+      box-shadow: 2px 0 15px rgba(0,0,0,0.15);
+    }
+
+    .cover-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+    }
+
+    /* Mặt sau của bìa (mặt úp vào bên trong) */
+    .cover-back {
+      background: #faf4e8;
+      transform: rotateY(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset -5px 0 20px rgba(0,0,0,0.06);
+    }
+
+    /* Ruy băng viền sáng động nhẹ ở bìa */
+    .cover-front::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 60%);
+      pointer-events: none;
+    }
+
+    /* Nút bấm chuyển trạng thái ở dưới */
+    .controls {
+      margin-top: 25px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      background: #c53b30;
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(197, 59, 48, 0.35);
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: #a92e24;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(197, 59, 48, 0.45);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="instructions" id="hint" onclick="toggleCard()">
+    💌 Nhấn vào thiệp để mở quà sinh nhật
+  </div>
+
+  <div class="card-container" id="cardContainer" onclick="toggleCard()">
+    <div class="card">
+      
+      <!-- 2 Ảnh ruột dính liền nhau (6.png bên trái, 7.jpg bên phải) -->
+      <div class="card-inside">
+        <div class="inside-page">
+          <img src="6.png" alt="Happy Birthday 27 Quang" />
+        </div>
+        <div class="inside-crease"></div>
+        <div class="inside-page">
+          <img src="7.jpg" alt="Birthday Letter from Gao" />
+        </div>
+      </div>
+
+      <!-- Bìa trước (5.jpg) -->
+      <div class="card-cover">
+        <div class="cover-front">
+          <img src="5.jpg" alt="From Gao To Cody" />
+        </div>
+        <div class="cover-back"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="event.stopPropagation(); toggleCard();">
+      <span id="btnIcon">🎁</span> <span id="btnText">Mở Thiệp</span>
+    </button>
+  </div>
+
+  <script>
+    const container = document.getElementById('cardContainer');
+    const hint = document.getElementById('hint');
+    const btnText = document.getElementById('btnText');
+    const btnIcon = document.getElementById('btnIcon');
+
+    function toggleCard() {
+      const isOpen = container.classList.toggle('open');
+      if (isOpen) {
+        hint.innerHTML = "✨ Nhấn vào để đóng thiệp lại";
+        btnText.innerText = "Đóng Thiệp";
+        btnIcon.innerText = "💌";
+        createConfetti();
+      } else {
+        hint.innerHTML = "💌 Nhấn vào thiệp để mở quà sinh nhật";
+        btnText.innerText = "Mở Thiệp";
+        btnIcon.innerText = "🎁";
+      }
+    }
+
+    function createConfetti() {
+      const colors = ['#e63946', '#f4a261', '#2a9d8f', '#e76f51', '#e9c46a', '#9b5de5'];
+      for (let i = 0; i < 35; i++) {
+        const span = document.createElement('span');
+        span.className = 'sparkle';
+        span.innerText = ['🎉', '✨', '🎂', '💖', '⭐', '🎈'][Math.floor(Math.random() * 6)];
+        span.style.left = (Math.random() * 80 + 10) + 'vw';
+        span.style.top = (Math.random() * 60 + 20) + 'vh';
+        span.style.fontSize = (Math.random() * 16 + 18) + 'px';
+        span.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
